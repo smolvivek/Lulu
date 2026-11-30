@@ -12,8 +12,9 @@
   var scenes = [], frames = [];
   var cur = -1, entered = false;
   var player = null, ready = false, wantPlay = false, apiReady = false, dataReady = false;
-  var queue = [], qi = 0, errStreak = 0, ytFailed = false, loadedId = null;
+  var lastHeard = null, started = false, queue = [], qi = 0, errStreak = 0, ytFailed = false, loadedId = null;
   var seeking = false, volume = 80, muted = false;
+  var seen = {}, UPNEXT = 6, SEEN_MAX = 400; // seen: per scene, ids heard recently (kept in localStorage)
 
   function srcset(id) {
     return WIDTHS.map(function (w) { return 'img/' + id + '-' + w + '.webp ' + w + 'w'; }).join(', ');
@@ -25,8 +26,14 @@
     }
     return a;
   }
-  // liked songs (flag 1) surface about one pick in three; the rest of the catalogue fills in between
-  function mix(tracks) {
+  // liked songs (flag 1) surface about one pick in three; songs heard recently drop to the back so every visit starts somewhere new
+  function mix(tracks, sceneId) {
+    var heard = (seen[sceneId] || []).reduce(function (o, id) { o[id] = 1; return o; }, {});
+    var fresh = tracks.filter(function (t) { return !heard[t.yt]; });
+    var stale = tracks.filter(function (t) { return heard[t.yt]; });
+    return mixLiked(fresh).concat(shuffle(stale));
+  }
+  function mixLiked(tracks) {
     var liked = shuffle(tracks.filter(function (t) { return t.like; }));
     var rest = shuffle(tracks.filter(function (t) { return !t.like; }));
     var out = [], a = 0, b = 0;
@@ -52,13 +59,53 @@
         });
         sc.tracks = all; sc.full = true;
         if (cur === i && queue.length) {
-          var played = queue.slice(0, qi + 1), used = {};
-          played.forEach(function (t) { used[t.yt] = 1; });
-          queue = played.concat(mix(all.filter(function (t) { return !used[t.yt]; })));
+          if (!started) { // nothing has played yet: the starter list was only a fast start, so pick the opener from the whole catalogue
+            queue = mix(all, sc.id); qi = 0;
+            showNow(queue[0]);
+            if (!entered && ready) cueCurrent();
+            else if (entered) loadCurrent(true);
+          } else rebuildUpcoming();
+          renderUpNext();
         }
       })
       .catch(function () { sc.fullP = null; });
     return sc.fullP;
+  }
+  // keep what has played, re-deal everything after it
+  function rebuildUpcoming() {
+    var played = queue.slice(0, qi + 1), used = {};
+    played.forEach(function (t) { used[t.yt] = 1; });
+    var sc = scenes[cur];
+    queue = played.concat(mix(sc.tracks.filter(function (t) { return !used[t.yt]; }), sc.id));
+  }
+  function remember(t) {
+    if (!t) return;
+    var id = scenes[cur].id, list = (seen[id] = seen[id] || []);
+    var k = list.indexOf(t.yt); if (k >= 0) list.splice(k, 1);
+    list.push(t.yt);
+    if (list.length > SEEN_MAX) list.splice(0, list.length - SEEN_MAX);
+    try { localStorage.setItem('lulu-seen', JSON.stringify(seen)); } catch (e) {}
+  }
+  function renderUpNext() {
+    var ol = $('upnext');
+    if (!ol) return;
+    ol.textContent = '';
+    queue.slice(qi + 1, qi + 1 + UPNEXT).forEach(function (t, k) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'up';
+      b.title = t.artist + ': ' + t.title;
+      var a = document.createElement('span'); a.className = 'up-t'; a.textContent = t.title;
+      var c = document.createElement('span'); c.className = 'up-a'; c.textContent = t.artist;
+      b.appendChild(a); b.appendChild(c);
+      b.addEventListener('click', function () { qi = qi + 1 + k; loadCurrent(true); renderUpNext(); });
+      li.appendChild(b); ol.appendChild(li);
+    });
+    $('upnextWrap').hidden = !ol.children.length;
+  }
+  function reshuffle() {
+    if (!queue.length) return;
+    rebuildUpcoming(); renderUpNext();
+    var b = $('shuffleBtn'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
   }
   function fmt(s) {
     s = Math.max(0, Math.floor(s || 0));
@@ -105,8 +152,9 @@
     var s = scenes[i];
     frames.forEach(function (f, k) { f.classList.toggle('is-active', k === i); });
     document.title = 'Lulu-fm - ' + s.genre;
-    queue = mix(s.tracks); qi = 0; errStreak = 0;
-    showNow(queue[0]);
+    started = false;
+    queue = mix(s.tracks, s.id); qi = 0; errStreak = 0;
+    showNow(queue[0]); renderUpNext();
     loadFull(i);
     if (entered) loadCurrent(true);
     else if (ready) cueCurrent();
@@ -179,15 +227,15 @@
   function nextTrack() {
     if (!queue.length) return;
     qi++;
-    if (qi >= queue.length) { queue = mix(scenes[cur].tracks); qi = 0; }
-    loadCurrent(true);
+    if (qi >= queue.length) { queue = mix(scenes[cur].tracks, scenes[cur].id); qi = 0; }
+    loadCurrent(true); renderUpNext();
   }
 
   function prevTrack() {
     if (!queue.length) return;
     if (ready && player.getCurrentTime() > 3) { player.seekTo(0, true); return; }
     if (qi > 0) qi--;
-    loadCurrent(true);
+    loadCurrent(true); renderUpNext();
   }
 
   function setPlaying(on) {
@@ -208,6 +256,7 @@
     var st = e.data;
     if (st === 1) {
       setPlaying(true); errStreak = 0; applyVolume();
+      if (!started || lastHeard !== queue[qi]) { started = true; lastHeard = queue[qi]; remember(queue[qi]); }
       clearTimeout(stallTimer);
       if (autoVideo) { autoVideo = false; setVideo(false); }
       if (queue[qi]) showNow(queue[qi]);
@@ -324,6 +373,7 @@
     $('prevScene').addEventListener('click', function () { setScene(cur - 1); });
     $('nextScene').addEventListener('click', function () { setScene(cur + 1); });
     $('vidBtn').addEventListener('click', toggleVideo);
+    $('shuffleBtn').addEventListener('click', reshuffle);
     $('moreBtn').addEventListener('click', function () { toggleMore(); });
 
     seekEl.addEventListener('input', function () {
@@ -351,6 +401,7 @@
       if (e.target.tagName === 'INPUT') return;
       if (e.key === 'ArrowRight') { setScene(cur + 1); e.preventDefault(); }
       else if (e.key === 'ArrowLeft') { setScene(cur - 1); e.preventDefault(); }
+      else if (e.key === 's' || e.key === 'S') reshuffle();
       else if (e.key === 'n' || e.key === 'N') nextTrack();
       else if (e.key === 'p' || e.key === 'P') prevTrack();
       else if (e.key === 'm' || e.key === 'M') $('muteBtn').click();
@@ -403,6 +454,7 @@
     var sv = JSON.parse(localStorage.getItem('lulu-vol') || 'null');
     if (sv) { volume = Math.min(100, Math.max(0, +sv.v)); muted = !!sv.m; }
   } catch (e) {}
+  try { seen = JSON.parse(localStorage.getItem('lulu-seen') || '{}') || {}; } catch (e) { seen = {}; }
   renderVolume();
   loadYT(); // start the player script right away, in parallel with the data
 
