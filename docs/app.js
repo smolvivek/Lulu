@@ -391,6 +391,11 @@
     $('shuffleBtn').addEventListener('click', reshuffle);
     $('peekShuffle').addEventListener('click', reshuffle);
     $('moreBtn').addEventListener('click', function () { toggleMore(); });
+    $('creditBtn').addEventListener('click', function () {
+      var card = $('creditCard'), open = card.hidden;
+      card.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
 
     seekEl.addEventListener('input', function () {
       seeking = true; setFill(seekEl);
@@ -412,7 +417,7 @@
 
     document.addEventListener('keydown', function (e) {
       poke();
-      if (e.key === 'Escape') toggleMore(false);
+      if (e.key === 'Escape') { toggleMore(false); $('creditCard').hidden = true; $('creditBtn').setAttribute('aria-expanded', 'false'); }
       if (!entered || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target.tagName === 'INPUT') return;
       if (e.key === 'ArrowRight') { setScene(cur + 1); e.preventDefault(); }
