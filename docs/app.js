@@ -101,10 +101,25 @@
       li.appendChild(b); ol.appendChild(li);
     });
     $('upnextWrap').hidden = !ol.children.length;
+    var peek = $('peekList');
+    if (peek) {
+      peek.textContent = '';
+      queue.slice(qi, qi + 4).forEach(function (t) {
+        var li = document.createElement('li');
+        li.textContent = t.title + ' \u2014 ' + t.artist;
+        peek.appendChild(li);
+      });
+      $('peek').hidden = !peek.children.length;
+    }
   }
   function reshuffle() {
     if (!queue.length) return;
-    rebuildUpcoming(); renderUpNext();
+    if (!started) { // nothing has played: re-deal the opener too
+      queue = mix(scenes[cur].tracks, scenes[cur].id); qi = 0;
+      showNow(queue[0]);
+      if (entered) loadCurrent(true); else if (ready) cueCurrent();
+    } else rebuildUpcoming();
+    renderUpNext();
     var b = $('shuffleBtn'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
   }
   function fmt(s) {
@@ -374,6 +389,7 @@
     $('nextScene').addEventListener('click', function () { setScene(cur + 1); });
     $('vidBtn').addEventListener('click', toggleVideo);
     $('shuffleBtn').addEventListener('click', reshuffle);
+    $('peekShuffle').addEventListener('click', reshuffle);
     $('moreBtn').addEventListener('click', function () { toggleMore(); });
 
     seekEl.addEventListener('input', function () {

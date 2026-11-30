@@ -252,6 +252,14 @@ body.entered .enter { opacity: 0; visibility: hidden; pointer-events: none; }
 .enter-btn:hover { background: var(--cream); color: #1b1511; border-color: var(--cream); }
 .enter .hint { margin: 0; font-size: .85rem; color: var(--dusty-blue); }
 
+/* enter screen: peek at the queue */
+.peek { margin-top: 14px; max-width: min(360px, 100%); font-size: .85rem; color: var(--cream-dim); }
+.peek-h { margin: 0 0 6px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.peek-btn { appearance: none; cursor: pointer; padding: 3px 12px; border-radius: 99px; border: 1px solid rgba(244,236,224,.4); background: rgba(244,236,224,.08); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.peek-btn:hover { background: var(--cream); color: #1b1511; }
+#peekList { list-style: none; margin: 0; padding: 0; }
+#peekList li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 0; }
+
 /* YouTube player: kept in layout (not display:none) so the embed plays.
    The video button turns it into a visible panel. */
 .yt-host { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; overflow: hidden; opacity: .01; pointer-events: none; z-index: 3; }
