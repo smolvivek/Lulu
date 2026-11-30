@@ -208,6 +208,20 @@ body.playing .play .i-pause { display: block; }
 #vidBtn[aria-pressed="true"] svg { fill: #1b1511; }
 :focus-visible { outline: 2px solid var(--dusty-blue); outline-offset: 3px; }
 
+/* up next */
+.upnext-h { display: flex; align-items: center; justify-content: space-between; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cream-dim); }
+.upnext-h .ctl { width: 28px; height: 28px; }
+.upnext-h .ctl svg { width: 15px; height: 15px; }
+.ctl.spin svg { animation: spin .5s ease; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#upnext { list-style: none; margin: 4px 0 0; padding: 0; max-height: 168px; overflow-y: auto; }
+.up { appearance: none; cursor: pointer; width: 100%; border: 0; background: none; text-align: left; padding: 5px 6px; border-radius: 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.up:hover { background: rgba(244,236,224,.12); }
+.up-t, .up-a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.up-t { font-size: .8rem; color: var(--cream); }
+.up-a { font-size: .7rem; color: var(--cream-dim); }
+@media (prefers-reduced-motion: reduce) { .ctl.spin svg { animation: none; } }
+
 /* enter screen */
 .enter {
   position: absolute; inset: 0; z-index: 5;
@@ -237,6 +251,14 @@ body.entered .enter { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 .enter-btn:hover { background: var(--cream); color: #1b1511; border-color: var(--cream); }
 .enter .hint { margin: 0; font-size: .85rem; color: var(--dusty-blue); }
+
+/* enter screen: peek at the queue */
+.peek { margin-top: 14px; max-width: min(360px, 100%); font-size: .85rem; color: var(--cream-dim); }
+.peek-h { margin: 0 0 6px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.peek-btn { appearance: none; cursor: pointer; padding: 3px 12px; border-radius: 99px; border: 1px solid rgba(244,236,224,.4); background: rgba(244,236,224,.08); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.peek-btn:hover { background: var(--cream); color: #1b1511; }
+#peekList { list-style: none; margin: 0; padding: 0; }
+#peekList li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 0; }
 
 /* YouTube player: kept in layout (not display:none) so the embed plays.
    The video button turns it into a visible panel. */
