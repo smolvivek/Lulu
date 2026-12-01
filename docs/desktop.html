@@ -70,6 +70,7 @@ h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 
 ol.steps { margin: 0; padding-left: 1.3em; color: var(--cream-dim); }
 ol.steps li { margin: 8px 0; }
 ol.steps b { color: var(--cream); font-weight: 500; }
+ol.steps ul { margin: 6px 0 0; padding-left: 1.1em; }
 h3.os { margin: 0 0 10px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); font-weight: 500; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 td { padding: 11px 0; border-bottom: 1px solid rgba(244,236,224,.1); vertical-align: top; color: var(--cream-dim); }
@@ -130,8 +131,12 @@ footer a:hover { color: var(--cream); }
         <ol class="steps">
           <li>Download the <b>.dmg</b> above (Apple Silicon for M1 and newer, Intel for older Macs) and open it.</li>
           <li>Drag <b>Lulu</b> into <b>Applications</b>.</li>
-          <li>Open Applications, <b>right-click Lulu, choose Open</b>, then <b>Open</b> again. You only need to do this once, because the app is not signed by Apple yet.</li>
-          <li>If macOS says Lulu is "damaged", open Terminal and run <kbd>xattr -cr /Applications/Lulu.app</kbd>, then open her again.</li>
+          <li>Open Lulu. macOS says it cannot verify the app, because it is not signed by Apple yet. That is expected, and you only do this once:
+            <ul>
+              <li><b>macOS 15 and newer:</b> click Done, open <b>System Settings → Privacy &amp; Security</b>, scroll down to the line about Lulu, click <b>Open Anyway</b>, then confirm.</li>
+              <li><b>Older macOS:</b> right-click Lulu in Applications, choose <b>Open</b>, then <b>Open</b> again.</li>
+            </ul></li>
+          <li>If it says Lulu is "damaged" instead, open Terminal and run <kbd>xattr -cr /Applications/Lulu.app</kbd>, then open her again.</li>
           <li>She appears on your screen, and a small cat icon appears in the menu bar at the top. There is no Dock icon.</li>
         </ol>
       </div>
