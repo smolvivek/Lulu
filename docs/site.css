@@ -251,6 +251,9 @@ body.entered .enter { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 .enter-btn:hover { background: var(--cream); color: #1b1511; border-color: var(--cream); }
 .enter .hint { margin: 0; font-size: .85rem; color: var(--dusty-blue); }
+.enter .get { margin-top: 6px; font-size: .8rem; letter-spacing: .02em; color: var(--cream-dim); text-decoration: none; border-bottom: 1px solid rgba(244,236,224,.28); padding-bottom: 1px; transition: color .2s ease, border-color .2s ease; }
+.enter .get:hover, .enter .get:focus-visible { color: var(--cream); border-color: var(--cream); }
+@media (hover: none) and (pointer: coarse) { .enter .get { display: none; } } /* the desktop cat is for computers */
 
 /* enter screen: peek at the queue */
 .peek { margin-top: 14px; max-width: min(360px, 100%); font-size: .85rem; color: var(--cream-dim); }
