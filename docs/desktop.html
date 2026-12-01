@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lulu on your desktop - Lulu-fm</title>
+<meta name="description" content="Lulu, a small white cat who lives on your desktop. She naps, wanders, listens when you play music and never asks for anything. Free for Mac and Windows.">
+<meta name="theme-color" content="#14100d">
+<meta property="og:title" content="Lulu on your desktop">
+<meta property="og:description" content="A small white cat who lives on your screen. Free for Mac and Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lulu-fm.vercel.app/desktop.html">
+<meta property="og:image" content="https://lulu-fm.vercel.app/img/share.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root {
+  --stage: #14100d; --cream: #f4ece0; --cream-dim: #cbbfae; --terracotta: #c97a56; --dusty-blue: #9db2c4;
+  --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gutter: max(clamp(18px, 4vw, 64px), env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--stage); color: var(--cream); font-family: var(--body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--dusty-blue); outline-offset: 3px; border-radius: 6px; }
+
+.hero {
+  position: relative; min-height: min(92vh, 820px); display: grid; place-items: center; text-align: center;
+  padding: 88px var(--gutter) 56px; isolation: isolate; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: -20px; z-index: -2;
+  background: url('img/kitchen-1600.webp') center 40% / cover; filter: blur(14px) saturate(1.05);
+}
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(20,16,13,.55), rgba(20,16,13,.86) 70%, var(--stage)); }
+.hero-inner { max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.app-icon { width: 128px; height: 128px; filter: drop-shadow(0 14px 30px rgba(0,0,0,.45)); }
+h1 { margin: 6px 0 0; font-family: var(--display); font-weight: 400; font-style: italic; font-size: clamp(3rem, 10vw, 5.6rem); line-height: 1; letter-spacing: -.015em; }
+.lede { margin: 0; font-family: var(--display); font-size: clamp(1.25rem, 3vw, 1.7rem); line-height: 1.3; text-wrap: balance; max-width: 26ch; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+  padding: 15px 34px; border-radius: 99px; border: 1px solid var(--cream); background: var(--cream); color: #1b1511;
+  font-size: 1.02rem; font-weight: 500; letter-spacing: .01em; margin-top: 10px; transition: transform .15s ease, background .2s ease;
+}
+.btn:hover { transform: translateY(-1px); background: #fff8ee; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.alts { margin: 0; font-size: .9rem; color: var(--cream-dim); }
+.alts a { text-decoration: none; border-bottom: 1px solid rgba(244,236,224,.3); }
+.alts a:hover { color: var(--cream); border-color: var(--cream); }
+.fine { margin: 0; font-size: .82rem; color: var(--dusty-blue); }
+
+.poses { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 34px); padding: 8px var(--gutter) 0; flex-wrap: wrap; }
+.poses img { height: clamp(86px, 14vw, 128px); width: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+
+main { max-width: 980px; margin: 0 auto; padding: 24px var(--gutter) 96px; }
+section { margin-top: 72px; }
+h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 4.4vw, 2.7rem); line-height: 1.1; }
+.sub { margin: 0 0 28px; color: var(--cream-dim); max-width: 56ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.card { padding: 20px 22px; border-radius: 18px; background: rgba(244,236,224,.05); border: 1px solid rgba(244,236,224,.1); }
+.card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 500; }
+.card p { margin: 0; font-size: .94rem; color: var(--cream-dim); }
+.tag { display: inline-block; margin-left: 6px; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--terracotta); vertical-align: 2px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+ol.steps { margin: 0; padding-left: 1.3em; color: var(--cream-dim); }
+ol.steps li { margin: 8px 0; }
+ol.steps b { color: var(--cream); font-weight: 500; }
+h3.os { margin: 0 0 10px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+td { padding: 11px 0; border-bottom: 1px solid rgba(244,236,224,.1); vertical-align: top; color: var(--cream-dim); }
+td:first-child { width: 42%; color: var(--cream); padding-right: 16px; }
+kbd { font-family: inherit; font-size: .82rem; padding: 2px 8px; border-radius: 7px; border: 1px solid rgba(244,236,224,.3); background: rgba(244,236,224,.07); white-space: nowrap; }
+.faq p { margin: 0 0 18px; color: var(--cream-dim); }
+.faq b { color: var(--cream); font-weight: 500; display: block; margin-bottom: 2px; }
+footer { border-top: 1px solid rgba(244,236,224,.1); padding: 28px var(--gutter) 44px; text-align: center; font-size: .88rem; color: var(--cream-dim); }
+footer a { margin: 0 10px; text-decoration: none; border-bottom: 1px solid rgba(244,236,224,.25); }
+footer a:hover { color: var(--cream); }
+.back { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: var(--gutter); font-size: .78rem; text-decoration: none; padding: 7px 14px; border-radius: 99px; background: rgba(20,16,13,.46); border: 1px solid rgba(244,236,224,.14); color: rgba(244,236,224,.85); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.back:hover { background: rgba(20,16,13,.7); color: var(--cream); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="/">&larr; Lulu-fm</a>
+  <div class="hero-inner">
+    <img class="app-icon" src="desktop/lulu-icon.png" alt="Lulu app icon" width="128" height="128">
+    <h1>Lulu, on your desktop</h1>
+    <p class="lede">A small white cat who lives on your screen. She naps, wanders, listens when you play music, and never asks for anything.</p>
+    <a class="btn" id="dl" href="https://github.com/smolvivek/lulu-pet/releases/latest">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="dlText">Download Lulu</span>
+    </a>
+    <p class="alts" id="alts">
+      <a id="dlArm" href="https://github.com/smolvivek/lulu-pet/releases/latest">Mac (Apple Silicon)</a> &middot;
+      <a id="dlIntel" href="https://github.com/smolvivek/lulu-pet/releases/latest">Mac (Intel)</a> &middot;
+      <a id="dlWin" href="https://github.com/smolvivek/lulu-pet/releases/latest">Windows</a>
+    </p>
+    <p class="fine" id="ver">Free. Not signed by Apple or Microsoft yet, so the first launch shows a warning (steps below).</p>
+  </div>
+</header>
+
+<div class="poses" aria-hidden="true">
+  <img src="desktop/sit.png" alt=""><img src="desktop/groom.png" alt=""><img src="desktop/listen.png" alt=""><img src="desktop/loaf.png" alt=""><img src="desktop/sleep.png" alt="">
+</div>
+
+<main>
+  <section id="does">
+    <h2>What she does</h2>
+    <p class="sub">Lulu is a companion, not an assistant. There is nothing to feed, nothing to tidy, nothing to answer. She just lives there, like a cat on the windowsill.</p>
+    <div class="grid">
+      <div class="card"><h3>Lives on your screen</h3><p>She sits on the edge of your Dock and on the top edge of your windows. She sits, grooms, loafs, stretches, yawns, flicks her tail and wanders around, in no hurry.</p></div>
+      <div class="card"><h3>Listens to your music <span class="tag">Mac</span></h3><p>Play something in any app (Music, Spotify, a browser tab) and her ears turn and she sways along. She can't tell the song, only that something is playing.</p></div>
+      <div class="card"><h3>Follows your work <span class="tag">Mac</span></h3><p>When you switch to another window she may hop up onto it and ride along if you drag it. She stays still while you type, so she is never in your way.</p></div>
+      <div class="card"><h3>Sleeps when you leave</h3><p>Step away for a couple of minutes (a minute late at night) and she curls up to sleep. Come back and she wakes with a stretch and a yawn.</p></div>
+      <div class="card"><h3>Plays if you want</h3><p>Click her and she meows. Drag her up by the scruff and drop her. Double-click and she chases a ball. Leave the cursor alone for a while and she might stalk it, then pounce.</p></div>
+      <div class="card"><h3>Stays out of the way</h3><p>Everything passes through her except Lulu herself, so you can click straight through her to your apps. She hides when an app goes fullscreen, and uses very little power.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="sub">Two minutes. Lulu asks for no permissions and never connects to the internet.</p>
+    <div class="cols">
+      <div>
+        <h3 class="os">Mac</h3>
+        <ol class="steps">
+          <li>Download the <b>.dmg</b> above (Apple Silicon for M1 and newer, Intel for older Macs) and open it.</li>
+          <li>Drag <b>Lulu</b> into <b>Applications</b>.</li>
+          <li>Open Applications, <b>right-click Lulu, choose Open</b>, then <b>Open</b> again. You only need to do this once, because the app is not signed by Apple yet.</li>
+          <li>If macOS says Lulu is "damaged", open Terminal and run <kbd>xattr -cr /Applications/Lulu.app</kbd>, then open her again.</li>
+          <li>She appears on your screen, and a small cat icon appears in the menu bar at the top. There is no Dock icon.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="os">Windows</h3>
+        <ol class="steps">
+          <li>Download the <b>.msi</b> above and double-click it.</li>
+          <li>If Windows shows a blue SmartScreen box, click <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Finish the installer. Lulu starts, and her icon sits in the system tray near the clock.</li>
+          <li>On Windows she does not react to music or sit on windows yet. Everything else works.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <h2>Controls</h2>
+    <p class="sub">Lulu is small on purpose. This is all of it.</p>
+    <table>
+      <tr><td>Click her</td><td>She meows.</td></tr>
+      <tr><td>Drag her</td><td>Pick her up and put her down somewhere else.</td></tr>
+      <tr><td>Double-click her</td><td>Throws a ball for her to chase.</td></tr>
+      <tr><td>Hide or show</td><td><kbd>Ctrl</kbd> <kbd>Option</kbd> <kbd>L</kbd> on Mac, <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>L</kbd> on Windows. Or use the cat icon in the menu bar or tray.</td></tr>
+      <tr><td>Start with your computer</td><td>Tick <b>Launch at login</b> in the cat icon's menu.</td></tr>
+      <tr><td>Quit</td><td>Cat icon in the menu bar or tray, then <b>Quit Lulu</b>.</td></tr>
+    </table>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Questions</h2>
+    <p class="sub"></p>
+    <p><b>Where is she on my computer?</b>In Applications (Mac) or the Start menu (Windows). She has no Dock icon and no window, so look for the little cat in the menu bar at the top right, or on your screen along the Dock.</p>
+    <p><b>Does she watch what I do?</b>No. She checks whether any sound is playing, whether you have touched the keyboard or mouse lately, and where your windows are. She never reads window titles or contents, never records anything and never goes online.</p>
+    <p><b>Does she slow my computer down?</b>No. She redraws slowly while she sits or sleeps, and the music, idle and window checks run only a few times a second or less.</p>
+    <p><b>Why the warning when I open her?</b>Apple and Microsoft charge yearly for the certificate that removes it, and Lulu is a free hobby project. The steps above get past it safely.</p>
+    <p><b>She's in my way.</b>Press the hide shortcut, or drag her somewhere else. She also hides by herself when an app goes fullscreen.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="/">Lulu-fm</a><a href="https://github.com/smolvivek/lulu-pet" target="_blank" rel="noopener">Source on GitHub</a><a href="https://vivekmangipudi.vercel.app/" target="_blank" rel="noopener">Made by Vivek Mangipudi</a>
+</footer>
+
+<script>
+(function () {
+  var REPO = 'smolvivek/lulu-pet';
+  var ua = navigator.userAgent || '', plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var isWin = /win/i.test(plat) || /Windows/.test(ua);
+  var isMac = !isWin && (/mac/i.test(plat) || /Macintosh/.test(ua)) && !/iPhone|iPad/.test(ua);
+  var dl = document.getElementById('dl'), txt = document.getElementById('dlText');
+  var arm = document.getElementById('dlArm'), intel = document.getElementById('dlIntel'), win = document.getElementById('dlWin');
+  txt.textContent = isWin ? 'Download for Windows' : isMac ? 'Download for Mac' : 'Download Lulu';
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rel) {
+    var by = function (re) { var a = (rel.assets || []).filter(function (x) { return re.test(x.name); })[0]; return a && a.browser_download_url; };
+    var u = { arm: by(/aarch64\.dmg$/i), intel: by(/x64\.dmg$/i), win: by(/\.msi$/i) };
+    if (u.arm) arm.href = u.arm; if (u.intel) intel.href = u.intel; if (u.win) win.href = u.win;
+    var primary = isWin ? u.win : isMac ? u.arm : null;
+    if (primary) dl.href = primary;
+    document.getElementById('ver').textContent = 'Version ' + String(rel.tag_name || '').replace(/^v/, '') + '. Free. Not signed by Apple or Microsoft yet, so the first launch shows a warning (steps below).';
+    if (isMac && u.arm) txt.textContent = 'Download for Mac (Apple Silicon)';
+  }).catch(function () { /* the links fall back to the releases page */ });
+})();
+</script>
+</body>
+</html>

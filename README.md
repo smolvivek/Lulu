@@ -86,7 +86,7 @@ Then open http://localhost:8000. Edit `data/ids.txt` and run `python3 scripts/bu
 
 - [ ] Refresh the library automatically from new likes and follows
 - [ ] One frame regenerated at native 4K
-- [x] Lulu as a small desktop companion: [**download for Mac or Windows**](https://github.com/smolvivek/lulu-pet/releases/latest) ([source](https://github.com/smolvivek/lulu-pet))
+- [x] Lulu as a small desktop companion: [**download for Mac or Windows**](https://lulu-fm.vercel.app/desktop.html) ([source](https://github.com/smolvivek/lulu-pet))
 
 ---
 
