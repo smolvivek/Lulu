@@ -251,9 +251,19 @@ body.entered .enter { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 .enter-btn:hover { background: var(--cream); color: #1b1511; border-color: var(--cream); }
 .enter .hint { margin: 0; font-size: .85rem; color: var(--dusty-blue); }
-.enter .get { margin-top: 6px; font-size: .8rem; letter-spacing: .02em; color: var(--cream-dim); text-decoration: none; border-bottom: 1px solid rgba(244,236,224,.28); padding-bottom: 1px; transition: color .2s ease, border-color .2s ease; }
-.enter .get:hover, .enter .get:focus-visible { color: var(--cream); border-color: var(--cream); }
-@media (hover: none) and (pointer: coarse) { .enter .get { display: none; } } /* the desktop cat is for computers */
+/* permanent corner links: the maker's credit and the desktop cat. Always visible, never fade with the player. */
+.corner {
+  position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); z-index: 5;
+  font-size: .78rem; letter-spacing: .02em; color: rgba(244,236,224,.82); text-decoration: none;
+  padding: 7px 14px; border-radius: 99px;
+  background: rgba(20,16,13,.46); border: 1px solid rgba(244,236,224,.14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  transition: color .2s ease, background .2s ease;
+}
+.corner:hover, .corner:focus-visible { color: var(--cream); background: rgba(20,16,13,.7); }
+.corner-l { left: calc(var(--gutter-l) - 8px); }
+.corner-r { right: calc(var(--gutter-r) - 8px); }
+@media (hover: none) and (pointer: coarse) { .corner-r { display: none; } } /* the desktop cat is for computers */
 
 /* enter screen: peek at the queue */
 .peek { margin-top: 14px; max-width: min(360px, 100%); font-size: .85rem; color: var(--cream-dim); }
