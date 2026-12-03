@@ -179,8 +179,8 @@ body.muted .ctl .i-mute { display: block; }
 body.playing .play .i-play { display: none; }
 body.playing .play .i-pause { display: block; }
 .now { margin: 0; min-width: 0; font-size: .8rem; letter-spacing: .01em; text-shadow: none; }
-.now #nowText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.more-btn { display: none; appearance: none; cursor: pointer; border: 0; background: none; padding: 4px; margin-right: -6px; flex: none; }
+.now #nowText { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more-btn { display: block; appearance: none; cursor: pointer; border: 0; background: none; padding: 4px; margin-right: -6px; flex: none; }
 .more-btn svg { width: 18px; height: 18px; fill: none; stroke: var(--cream); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
 .more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 
@@ -195,7 +195,6 @@ body.playing .play .i-pause { display: block; }
   .dock:hover .more, .dock:has(:focus-visible) .more { display: flex; }
 }
 .dock.open .more { display: flex; }
-@media (hover: none) { .more-btn { display: block; } }
 .seek { gap: 8px; }
 .time { font-size: .7rem; min-width: 2.4em; }
 .controls { gap: 6px; flex-wrap: nowrap; }
@@ -208,6 +207,10 @@ body.playing .play .i-pause { display: block; }
 #vidBtn[aria-pressed="true"] svg { fill: #1b1511; }
 :focus-visible { outline: 2px solid var(--dusty-blue); outline-offset: 3px; }
 
+.pill-btn { appearance: none; cursor: pointer; border: 0; background: none; padding: 4px; flex: none; margin-left: -4px; }
+.pill-btn svg { width: 18px; height: 18px; }
+.pill-btn .stroke { fill: none; stroke: var(--cream); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pill-btn.spin svg { animation: spin .5s ease; }
 /* up next */
 .upnext-h { display: flex; align-items: center; justify-content: space-between; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cream-dim); }
 .upnext-h .ctl { width: 28px; height: 28px; }
@@ -264,14 +267,6 @@ body.entered .enter { opacity: 0; visibility: hidden; pointer-events: none; }
 .corner-l { left: calc(var(--gutter-l) - 8px); }
 .corner-r { right: calc(var(--gutter-r) - 8px); }
 @media (hover: none) and (pointer: coarse) { .corner-r { display: none; } } /* the desktop cat is for computers */
-
-/* enter screen: peek at the queue */
-.peek { margin-top: 14px; max-width: min(360px, 100%); font-size: .85rem; color: var(--cream-dim); }
-.peek-h { margin: 0 0 6px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
-.peek-btn { appearance: none; cursor: pointer; padding: 3px 12px; border-radius: 99px; border: 1px solid rgba(244,236,224,.4); background: rgba(244,236,224,.08); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
-.peek-btn:hover { background: var(--cream); color: #1b1511; }
-#peekList { list-style: none; margin: 0; padding: 0; }
-#peekList li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 0; }
 
 /* YouTube player: kept in layout (not display:none) so the embed plays.
    The video button turns it into a visible panel. */
