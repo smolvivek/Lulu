@@ -263,7 +263,9 @@ body.entered .enter { opacity: 0; visibility: hidden; pointer-events: none; }
 .corner:hover, .corner:focus-visible { color: var(--cream); background: rgba(20,16,13,.7); }
 .corner-l { left: calc(var(--gutter-l) - 8px); }
 .corner-r { right: calc(var(--gutter-r) - 8px); }
-@media (hover: none) and (pointer: coarse) { .corner-r { display: none; } } /* the desktop cat is for computers */
+/* the download link is the one thing most visitors came for: a solid pill, not a faint one */
+.corner-r { font-size: .86rem; font-weight: 500; color: #1b1511; background: var(--cream); border-color: var(--cream); }
+.corner-r:hover, .corner-r:focus-visible { color: #1b1511; background: #fff8ee; }
 
 /* enter screen: peek at the queue */
 .peek { margin-top: 14px; max-width: min(360px, 100%); font-size: .85rem; color: var(--cream-dim); }

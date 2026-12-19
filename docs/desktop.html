@@ -101,7 +101,7 @@ footer a:hover { color: var(--cream); }
       <a id="dlIntel" href="https://github.com/smolvivek/lulu-pet/releases/latest">Mac (Intel)</a> &middot;
       <a id="dlWin" href="https://github.com/smolvivek/lulu-pet/releases/latest">Windows</a>
     </p>
-    <p class="fine" id="notDesktop" hidden>Lulu for your desktop runs on Mac and Windows computers, so there is nothing to install on this device. Open this page on your computer to download her. Lulu-fm itself plays right here in the browser.</p>
+    <p class="fine" id="notDesktop" hidden>Lulu for your desktop runs on Mac and Windows computers, so she will not run on this device. Download the file here to send it to your computer (AirDrop, Files, email), or open this page on the computer itself. Lulu-fm itself plays right here in the browser.</p>
     <p class="fine" id="macHint" hidden>Not sure which Mac you have? Apple menu, About This Mac: a &ldquo;Chip&rdquo; line means Apple Silicon, a &ldquo;Processor&rdquo; line means Intel.</p>
     <p class="fine" id="ver">Free. Not signed by Apple or Microsoft yet, so the first launch shows a warning (steps below).</p>
     <p class="fine">Already have Lulu? Download this once. After that she updates herself.</p>
@@ -197,7 +197,7 @@ footer a:hover { color: var(--cream); }
   var arm = document.getElementById('dlArm'), intel = document.getElementById('dlIntel'), win = document.getElementById('dlWin');
   txt.textContent = isWin ? 'Download for Windows' : isMac ? 'Download for Mac' : 'Download Lulu';
   if (isMobile) {
-    dl.hidden = true; alts.hidden = true;
+    txt.textContent = 'Download for Mac or Windows';
     document.getElementById('notDesktop').hidden = false;
   }
   if (isMac) document.getElementById('macHint').hidden = false;
