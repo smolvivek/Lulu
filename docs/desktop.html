@@ -49,6 +49,7 @@ h1 { margin: 6px 0 0; font-family: var(--display); font-weight: 400; font-style:
 }
 .btn:hover { transform: translateY(-1px); background: #fff8ee; }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
 .alts { margin: 0; font-size: .9rem; color: var(--cream-dim); }
 .alts a { text-decoration: none; border-bottom: 1px solid rgba(244,236,224,.3); }
 .alts a:hover { color: var(--cream); border-color: var(--cream); }
@@ -100,6 +101,8 @@ footer a:hover { color: var(--cream); }
       <a id="dlIntel" href="https://github.com/smolvivek/lulu-pet/releases/latest">Mac (Intel)</a> &middot;
       <a id="dlWin" href="https://github.com/smolvivek/lulu-pet/releases/latest">Windows</a>
     </p>
+    <p class="fine" id="notDesktop" hidden>Lulu for your desktop runs on Mac and Windows computers, so there is nothing to install on this device. Open this page on your computer to download her. Lulu-fm itself plays right here in the browser.</p>
+    <p class="fine" id="macHint" hidden>Not sure which Mac you have? Apple menu, About This Mac: a &ldquo;Chip&rdquo; line means Apple Silicon, a &ldquo;Processor&rdquo; line means Intel.</p>
     <p class="fine" id="ver">Free. Not signed by Apple or Microsoft yet, so the first launch shows a warning (steps below).</p>
     <p class="fine">Already have Lulu? Download this once. After that she updates herself.</p>
   </div>
@@ -186,18 +189,31 @@ footer a:hover { color: var(--cream); }
   var REPO = 'smolvivek/lulu-pet';
   var ua = navigator.userAgent || '', plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   var isWin = /win/i.test(plat) || /Windows/.test(ua);
-  var isMac = !isWin && (/mac/i.test(plat) || /Macintosh/.test(ua)) && !/iPhone|iPad/.test(ua);
-  var dl = document.getElementById('dl'), txt = document.getElementById('dlText');
+  // iPadOS Safari calls itself a Mac, so a touch screen on a "Mac" means iPad.
+  var touch = (navigator.maxTouchPoints || 0) > 1;
+  var isMobile = !isWin && (/iPhone|iPad|iPod|Android|CrOS/.test(ua) || (/mac/i.test(plat) && touch));
+  var isMac = !isWin && !isMobile && (/mac/i.test(plat) || /Macintosh/.test(ua));
+  var dl = document.getElementById('dl'), txt = document.getElementById('dlText'), alts = document.getElementById('alts');
   var arm = document.getElementById('dlArm'), intel = document.getElementById('dlIntel'), win = document.getElementById('dlWin');
   txt.textContent = isWin ? 'Download for Windows' : isMac ? 'Download for Mac' : 'Download Lulu';
-  fetch('https://api.github.com/repos/' + REPO + '/releases/latest').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rel) {
+  if (isMobile) {
+    dl.hidden = true; alts.hidden = true;
+    document.getElementById('notDesktop').hidden = false;
+  }
+  if (isMac) document.getElementById('macHint').hidden = false;
+  // Chromium can say which chip a Mac has; Safari and Firefox cannot, so they get the hint line above.
+  var arch = (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+    ? navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) { return v.architecture || ''; }, function () { return ''; })
+    : Promise.resolve('');
+  Promise.all([fetch('https://api.github.com/repos/' + REPO + '/releases/latest').then(function (r) { return r.ok ? r.json() : Promise.reject(); }), arch]).then(function (res) {
+    var rel = res[0], intelMac = isMac && res[1] === 'x86';
     var by = function (re) { var a = (rel.assets || []).filter(function (x) { return re.test(x.name); })[0]; return a && a.browser_download_url; };
     var u = { arm: by(/aarch64\.dmg$/i), intel: by(/x64\.dmg$/i), win: by(/\.msi$/i) };
     if (u.arm) arm.href = u.arm; if (u.intel) intel.href = u.intel; if (u.win) win.href = u.win;
-    var primary = isWin ? u.win : isMac ? u.arm : null;
+    var primary = isWin ? u.win : isMac ? (intelMac ? u.intel : u.arm) : null;
     if (primary) dl.href = primary;
     document.getElementById('ver').textContent = 'Version ' + String(rel.tag_name || '').replace(/^v/, '') + '. Free. Not signed by Apple or Microsoft yet, so the first launch shows a warning (steps below).';
-    if (isMac && u.arm) txt.textContent = 'Download for Mac (Apple Silicon)';
+    if (isMac && primary) txt.textContent = intelMac ? 'Download for Mac (Intel)' : 'Download for Mac (Apple Silicon)';
   }).catch(function () { /* the links fall back to the releases page */ });
 })();
 </script>
